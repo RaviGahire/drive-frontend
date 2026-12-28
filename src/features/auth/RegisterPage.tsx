@@ -1,21 +1,36 @@
+import { Link, useNavigate } from 'react-router-dom';
 import { MasonryBackground } from './components/MasonryBackground';
 import { BrandLogo } from './components/BrandLogo';
 import { RegisterForm } from './components/RegisterForm';
-import { Link } from 'react-router-dom';
+import { useRegister } from './hooks/useRegister';
 
 export function RegisterPage() {
-  const handleRegister = (values: {
-    fullName: string;
-    email: string;
-    password: string;
-  }) => {
-    // Replace with your API call / navigation logic
-    console.log('Registering user:', values);
-  };
+
+  const { register, loading, error, resetError } = useRegister();
+
+  const navigate = useNavigate();
+
+const handleRegister = async (values: {
+  fullName: string;
+  email: string;
+  password: string;
+}) => {
+  if (loading) return;
+
+  const createdUser = await register({
+    name: values.fullName.trim(),
+    email: values.email.trim(),
+    password: values.password,
+  });
+
+  if (!createdUser) return;
+
+  navigate('/login', { state: { registeredEmail: values.email.trim() } });
+};
 
   return (
     <main className="relative min-h-screen flex flex-col items-center justify-center p-4 sm:p-8 overflow-hidden bg-background text-on-background font-body antialiased">
-     {/* Bg-Images-Grid */}
+      {/* Bg-Images-Grid */}
       <MasonryBackground />
       <div className="relative z-10 w-full max-w-md flex flex-col gap-6">
         <BrandLogo />
@@ -30,7 +45,20 @@ export function RegisterPage() {
             </p>
           </header>
 
-          <RegisterForm onSubmit={handleRegister} />
+          {error && (
+            <div
+              role="alert"
+              className="rounded-lg border border-error/40 bg-error/10 px-3.5 py-2.5 text-body-sm text-error"
+            >
+              {error}
+            </div>
+          )}
+
+          <RegisterForm
+            onSubmit={handleRegister}
+            isSubmitting={loading}
+            onValuesChange={error ? resetError : undefined}
+          />
 
           <footer className="pt-4 border-t border-outline text-center">
             <p className="font-body text-body-sm text-on-surface-variant">

@@ -3,17 +3,23 @@ import { Mail, User } from 'lucide-react';
 import { AuthInput } from './AuthInput';
 import { PasswordInput } from './PasswordInput';
 
-interface RegisterFormValues {
+export interface RegisterFormValues {
   fullName: string;
   email: string;
   password: string;
 }
 
 interface RegisterFormProps {
-  onSubmit?: (values: RegisterFormValues) => void;
+  onSubmit?: (values: RegisterFormValues) => void | Promise<void>;
+  isSubmitting?: boolean;
+  onValuesChange?: () => void;
 }
 
-export function RegisterForm({ onSubmit }: RegisterFormProps) {
+export function RegisterForm({
+  onSubmit,
+  isSubmitting = false,
+  onValuesChange,
+}: RegisterFormProps) {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -22,6 +28,7 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
 
     if (password !== confirmPassword) {
       setConfirmError('Passwords do not match.');
@@ -29,7 +36,7 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
     }
 
     setConfirmError('');
-    onSubmit?.({ fullName, email, password });
+    void onSubmit?.({ fullName, email, password });
   };
 
   return (
@@ -39,7 +46,10 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
         type="text"
         placeholder="Ravi Kumar"
         value={fullName}
-        onChange={(e) => setFullName(e.target.value)}
+        onChange={(e) => {
+          onValuesChange?.();
+          setFullName(e.target.value);
+        }}
         icon={<User className="w-4 h-4" />}
         required
       />
@@ -50,7 +60,10 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
         inputMode="email"
         placeholder="ravi@cloudnest.io"
         value={email}
-        onChange={(e) => setEmail(e.target.value)}
+        onChange={(e) => {
+          onValuesChange?.();
+          setEmail(e.target.value);
+        }}
         icon={<Mail className="w-4 h-4" />}
         required
       />
@@ -61,7 +74,11 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
         autoComplete="new-password"
         minLength={8}
         value={password}
-        onChange={(e) => setPassword(e.target.value)}
+        onChange={(e) => {
+          onValuesChange?.();
+          setPassword(e.target.value);
+          if (confirmError) setConfirmError('');
+        }}
         helperText="Must be at least 8 characters."
         toggleAriaLabel="password"
         required
@@ -74,6 +91,7 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
         minLength={8}
         value={confirmPassword}
         onChange={(e) => {
+          onValuesChange?.();
           setConfirmPassword(e.target.value);
           if (confirmError) setConfirmError('');
         }}
@@ -84,9 +102,11 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
 
       <button
         type="submit"
-        className="w-full mt-2 inline-flex items-center justify-center px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 font-label text-label-lg transition-colors duration-state-change"
+        disabled={isSubmitting}
+        aria-busy={isSubmitting}
+        className="cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 w-full mt-2 inline-flex items-center justify-center px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 font-label text-label-lg transition-colors duration-state-change"
       >
-        Create account
+        {isSubmitting ? 'Creating account...' : 'Create account'}
       </button>
     </form>
   );

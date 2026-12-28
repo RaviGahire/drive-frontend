@@ -1,14 +1,18 @@
-import Dashboard from "../features/dashboard/Dashboard";
-import { ErrorBoundary } from "../shared";
+import { AppRoutes } from '../routes/AppRoutes';
+import { ErrorBoundary } from '../shared';
+import { BrowserRouter } from 'react-router-dom';
+import { AuthProvider } from '../context/AuthContext';
+
 export function App() {
   return (
     <>
-    <ErrorBoundary>
-<h1>Hello Drive</h1>
-      <Dashboard/>
-    </ErrorBoundary>
-      
+      <ErrorBoundary>
+        <BrowserRouter>
+          <AuthProvider>
+            <AppRoutes />
+          </AuthProvider>
+        </BrowserRouter>
+      </ErrorBoundary>
     </>
   );
 }
-
