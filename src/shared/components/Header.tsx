@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Menu, Search, Bell, CircleHelp, ChevronDown, UserRound, Settings, LogOut } from 'lucide-react';
 
-export default function Header({ onMenuClick }) {
+export default function Header({ onMenuClick }:any) {
   const [accountOpen, setAccountOpen] = useState(false);
 
   return (
