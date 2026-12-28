@@ -1,4 +1,5 @@
 import { HardDrive, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export function StorageOverview() {
   return (
@@ -11,12 +12,12 @@ export function StorageOverview() {
             </div>
             <div className="flex flex-col">
               <h2 className="font-headline text-headline-md text-on-surface">Storage Overview</h2>
-              <p className="font-body text-body-sm text-on-surface-variant">Personal Cloud Plan · 15 GB capacity</p>
+              <p className="font-body text-body-sm text-on-surface-variant">Personal Storage</p>
             </div>
           </div>
-          <a href="/storage" className="inline-flex items-center gap-1 font-label text-label-md text-on-primary-container hover:underline">
+          <Link to="/storage" className="inline-flex items-center gap-1 font-label text-label-md text-on-primary-container hover:underline">
             Manage storage <ArrowRight size={14} />
-          </a>
+          </Link>
         </div>
 
         <div className="flex flex-col gap-2">
