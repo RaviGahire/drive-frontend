@@ -28,7 +28,7 @@ const sampleFiles: UploadFile[] = [
   },
 ];
 
-export default function UploadModal({ onClose }: { onClose: () => void }) {
+export function UploadModal({ onClose }: { onClose: () => void }) {
   const [files, setFiles] = useState<UploadFile[]>(sampleFiles);
 
   const addFiles = (selected: File[]) => {
