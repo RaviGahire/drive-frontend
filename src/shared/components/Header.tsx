@@ -13,7 +13,7 @@ import {
 import { useLogout } from '../../features/auth/hooks/useLogout';
 import { useNavigate } from 'react-router-dom';
 
-export default function Header({ onMenuClick }: any) {
+export function Header({ onMenuClick }: any) {
   const [accountOpen, setAccountOpen] = useState(false);
   const { error, loading, logout } = useLogout();
 

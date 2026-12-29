@@ -23,7 +23,7 @@ const navigation = [
   { label: 'Storage', Icon: HardDrive },
 ];
 
-export default function Sidebar({ open, onClose }: any) {
+export function Sidebar({ open, onClose }: any) {
   const [isModalOpen, setIsModalOpen] = useState<Boolean>(false);
 
   return (
