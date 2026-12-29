@@ -5,9 +5,13 @@ interface Props {
   files: UploadFile[];
   onCancel: (id: string) => void;
   onRetry: (id: string) => void;
+  onPause: (id: string) => void;
+  onResume: (id: string) => void;
+  
 }
 
-export  function UploadQueue({ files, onCancel, onRetry }: Props) {
+export  function UploadQueue({ files, onCancel, onRetry ,onPause,onResume}: Props) {
+  
   if (files.length === 0) return null;
 
   return (
@@ -16,7 +20,7 @@ export  function UploadQueue({ files, onCancel, onRetry }: Props) {
         Upload queue ({files.length} {files.length === 1 ? 'file' : 'files'})
       </h2>
       {files.map((file) => (
-        <UploadItem key={file.id} file={file} onCancel={onCancel} onRetry={onRetry} />
+        <UploadItem key={file.id} file={file} onCancel={onCancel} onRetry={onRetry} onPause={onPause}  onResume={onResume}/>
       ))}
     </div>
   );

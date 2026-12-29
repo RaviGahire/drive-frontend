@@ -29,10 +29,12 @@ const sampleFiles: UploadFile[] = [
 ];
 
 export function UploadModal({ onClose }: { onClose: () => void }) {
+  
   const [files, setFiles] = useState<UploadFile[]>(sampleFiles);
 
   const addFiles = (selected: File[]) => {
-    // TODO: send each file to your upload API here
+    // send each file to your upload API here
+
     setFiles((current) => [
       ...current,
       ...selected.map((f): UploadFile => ({
@@ -50,15 +52,33 @@ export function UploadModal({ onClose }: { onClose: () => void }) {
 
   const retryFile = (id: string) => console.log('retry', id);
 
+  const setStatus = (id: string, status: UploadFile['status']) =>
+    setFiles((list) => list.map((f) => (f.id === id ? { ...f, status } : f)));
+
+  const pauseFile = (id: string) => setStatus(id, 'paused');
+  const resumeFile = (id: string) => setStatus(id, 'uploading');
+
   return (
     <div className="min-h-screen flex items-center justify-center p-4 sm:p-8 bg-surface-container text-on-background font-body antialiased">
       <section
         aria-labelledby="upload-modal-title"
         className="bg-surface border border-outline rounded-xl p-6 sm:p-8 w-full max-w-xl shadow-xl flex flex-col gap-6"
       >
+        {/* Modal Header */}
         <ModalHeader onClose={onClose} />
+
+        {/* Dropzone */}
         <Dropzone onFiles={addFiles} />
-        <UploadQueue files={files} onCancel={cancelFile} onRetry={retryFile} />
+
+        {/* Upload Queue */}
+        <UploadQueue
+          files={files}
+          onCancel={cancelFile}
+          onRetry={retryFile}
+          onPause={pauseFile}
+          onResume={resumeFile}
+        />
+        {/* Modal Footer */}
         <ModalFooter onCancel={onClose} onDone={onClose} />
       </section>
     </div>

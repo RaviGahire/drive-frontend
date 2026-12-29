@@ -15,11 +15,12 @@ export function ModalHeader({ onClose }: Props) {
           Drag and drop your files here or browse from your device.
         </p>
       </div>
+      {/* Close Btn */}
       <button
         type="button"
         onClick={onClose}
         aria-label="Close upload modal"
-        className="w-8 h-8 rounded inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container"
+        className="cursor-pointer w-8 h-8 rounded inline-flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container"
       >
         <X className="w-4 h-4" aria-hidden="true" />
       </button>

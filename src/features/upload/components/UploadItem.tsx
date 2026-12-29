@@ -5,18 +5,51 @@ interface Props {
   file: UploadFile;
   onCancel: (id: string) => void;
   onRetry: (id: string) => void;
+  onPause: (id: string) => void;
+  onResume: (id: string) => void;
 }
 
 const styles = {
-  uploading: { card: 'bg-surface border-outline', icon: 'bg-primary-container text-on-primary-container', text: 'text-on-surface-variant', Icon: FileImage },
-  success: { card: 'bg-success-container/40 border-success/30', icon: 'bg-success-container text-on-success-container', text: 'text-on-success-container', Icon: CircleCheck },
-  error: { card: 'bg-danger-container/50 border-danger/30', icon: 'bg-danger-container text-on-danger-container', text: 'text-on-danger-container', Icon: CircleAlert },
+  uploading: {
+    card: 'bg-surface border-outline',
+    icon: 'bg-primary-container text-on-primary-container',
+    text: 'text-on-surface-variant',
+    Icon: FileImage,
+  },
+  paused: {
+    card: 'bg-surface border-outline',
+    icon: 'bg-surface-container text-on-surface-variant',
+    text: 'text-on-surface-variant',
+    Icon: FileImage,
+  },
+  success: {
+    card: 'bg-success-container/40 border-success/30',
+    icon: 'bg-success-container text-on-success-container',
+    text: 'text-on-success-container',
+    Icon: CircleCheck,
+  },
+  error: {
+    card: 'bg-danger-container/50 border-danger/30',
+    icon: 'bg-danger-container text-on-danger-container',
+    text: 'text-on-danger-container',
+    Icon: CircleAlert,
+  },
 };
 
-export function UploadItem({ file, onCancel, onRetry }: Props) {
+const textButton =
+  'cursor-pointer px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-sm';
+
+const outlineButton =
+  'cursor-pointer px-2.5 py-1 rounded bg-surface border border-outline text-on-surface hover:bg-surface-variant font-label text-label-sm';
+
+export function UploadItem({ file, onCancel, onRetry, onPause, onResume }: Props) {
+ 
+
   const { card, icon, text, Icon } = styles[file.status];
 
-  return (
+  const isActive = file.status === 'uploading' || file.status === 'paused';
+
+    return (
     <div className={`p-3.5 rounded-md border flex flex-col gap-2.5 ${card}`}>
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
@@ -24,32 +57,57 @@ export function UploadItem({ file, onCancel, onRetry }: Props) {
             <Icon className="w-4 h-4" aria-hidden="true" />
           </div>
           <div className="flex flex-col min-w-0">
-            <span className="font-body text-body-md font-medium text-on-surface truncate">{file.name}</span>
-            <span className={`font-body text-body-sm tabular-nums ${text}`}>{file.detail}</span>
+            <span className="font-body text-body-md font-medium text-on-surface truncate">
+              {file.name}
+            </span>
+            <span className={`font-body text-body-sm tabular-nums ${text}`}>
+              {file.detail}
+            </span>
           </div>
         </div>
 
-        {file.status === 'uploading' && (
-          <button type="button" onClick={() => onCancel(file.id)}
-            className="px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-sm">
-            Cancel
-          </button>
+        {isActive && (
+          <div className="flex shrink-0 gap-1">
+            {file.status === 'uploading' ? (
+              <button type="button" onClick={() => onPause(file.id)} className={textButton}>
+                Pause
+              </button>
+            ) : (
+              <button type="button" onClick={() => onResume(file.id)} className={textButton}>
+                Resume
+              </button>
+            )}
+            <button type="button" onClick={() => onCancel(file.id)} className={textButton}>
+              Cancel
+            </button>
+          </div>
         )}
+
         {file.status === 'success' && (
           <span className="font-label text-label-sm text-on-success-container">Done</span>
         )}
+
         {file.status === 'error' && (
-          <button type="button" onClick={() => onRetry(file.id)}
-            className="px-2.5 py-1 rounded bg-surface border border-outline text-on-surface hover:bg-surface-variant font-label text-label-sm shrink-0">
-            Retry
-          </button>
+          <div className="flex shrink-0 gap-1">
+            <button type="button" onClick={() => onRetry(file.id)} className={outlineButton}>
+              Retry
+            </button>
+            <button type="button" onClick={() => onCancel(file.id)} className={outlineButton}>
+              Remove
+            </button>
+          </div>
         )}
       </div>
 
-      {file.status === 'uploading' && (
-        <div className="w-full h-1.5 rounded-full bg-surface-container overflow-hidden"
-          role="progressbar" aria-label={file.name}
-          aria-valuenow={file.progress ?? 0} aria-valuemin={0} aria-valuemax={100}>
+      {isActive && (
+        <div
+          className="w-full h-1.5 rounded-full bg-surface-container overflow-hidden"
+          role="progressbar"
+          aria-label={file.name}
+          aria-valuenow={file.progress ?? 0}
+          aria-valuemin={0}
+          aria-valuemax={100}
+        >
           <div className="h-full rounded-full bg-primary" style={{ width: `${file.progress ?? 0}%` }} />
         </div>
       )}

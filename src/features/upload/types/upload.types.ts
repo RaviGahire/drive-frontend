@@ -1,4 +1,4 @@
-export type UploadStatus = 'uploading' | 'success' | 'error';
+export type UploadStatus = 'uploading' | 'success' | 'error' | 'paused';
 
 export interface UploadFile {
   id: string;

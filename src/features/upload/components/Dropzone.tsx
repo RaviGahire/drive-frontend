@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { CloudUpload } from 'lucide-react';
 
 export function Dropzone({ onFiles }: { onFiles: (files: File[]) => void }) {
+
   const inputRef = useRef<HTMLInputElement>(null);
 
   return (
@@ -22,13 +23,13 @@ export function Dropzone({ onFiles }: { onFiles: (files: File[]) => void }) {
         </p>
       </div>
       <input ref={inputRef} type="file" multiple hidden
-        accept=".pdf,.png,.jpg,.jpeg,.fig,.xlsx,.pptx,.mp4"
+        accept=".pdf,.png,.jpg,.jpeg,.fig,.xlsx,.pptx,.mp4,.mkv"
         onChange={(e) => {
           onFiles(Array.from(e.target.files ?? []));
           e.target.value = '';
         }} />
       <button type="button" onClick={() => inputRef.current?.click()}
-        className="mt-1 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
+        className="cursor-pointer mt-1 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change">
         Browse files
       </button>
     </div>
