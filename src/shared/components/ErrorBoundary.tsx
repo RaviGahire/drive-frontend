@@ -29,10 +29,10 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
     };
   }
 
-  componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error('Error Boundary caught an error:', error);
-    console.error('Error Info:', errorInfo);
-  }
+componentDidCatch(error: Error, info: React.ErrorInfo) {
+  console.error('Message:', error.message);
+  console.error('Error Info:', info);
+}
 
   handleRetry = () => {
     this.setState({
