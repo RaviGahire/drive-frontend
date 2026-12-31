@@ -10,8 +10,10 @@ interface Props {
   
 }
 
+
 export  function UploadQueue({ files, onCancel, onRetry ,onPause,onResume}: Props) {
   
+  console.log(files)
   if (files.length === 0) return null;
 
   return (

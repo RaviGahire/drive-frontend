@@ -22,6 +22,7 @@ export function Dropzone({ onFiles }: { onFiles: (files: File[]) => void }) {
           Supported formats: PDF, PNG, JPG, FIG, XLSX, PPTX, MP4 (max 2 GB)
         </p>
       </div>
+      {/* File input */}
       <input ref={inputRef} type="file" multiple hidden
         accept=".pdf,.png,.jpg,.jpeg,.fig,.xlsx,.pptx,.mp4,.mkv"
         onChange={(e) => {

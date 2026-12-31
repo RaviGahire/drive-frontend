@@ -22,13 +22,19 @@ const styles = {
     text: 'text-on-surface-variant',
     Icon: FileImage,
   },
-  success: {
+  completed: {
     card: 'bg-success-container/40 border-success/30',
     icon: 'bg-success-container text-on-success-container',
     text: 'text-on-success-container',
     Icon: CircleCheck,
   },
-  error: {
+  failed: {
+    card: 'bg-danger-container/50 border-danger/30',
+    icon: 'bg-danger-container text-on-danger-container',
+    text: 'text-on-danger-container',
+    Icon: CircleAlert,
+  },
+    idle: {
     card: 'bg-danger-container/50 border-danger/30',
     icon: 'bg-danger-container text-on-danger-container',
     text: 'text-on-danger-container',
@@ -45,9 +51,9 @@ const outlineButton =
 export function UploadItem({ file, onCancel, onRetry, onPause, onResume }: Props) {
  
 
-  const { card, icon, text, Icon } = styles[file.status];
+  const { card, icon, text, Icon } = styles[file?.status];
 
-  const isActive = file.status === 'uploading' || file.status === 'paused';
+  const isActive = file?.status === 'uploading' || file?.status === 'paused';
 
     return (
     <div className={`p-3.5 rounded-md border flex flex-col gap-2.5 ${card}`}>
@@ -83,11 +89,11 @@ export function UploadItem({ file, onCancel, onRetry, onPause, onResume }: Props
           </div>
         )}
 
-        {file.status === 'success' && (
+        {file.status === 'completed' && (
           <span className="font-label text-label-sm text-on-success-container">Done</span>
         )}
 
-        {file.status === 'error' && (
+        {file.status === 'failed' && (
           <div className="flex shrink-0 gap-1">
             <button type="button" onClick={() => onRetry(file.id)} className={outlineButton}>
               Retry
